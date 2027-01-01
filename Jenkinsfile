@@ -63,11 +63,14 @@ pipeline {
 
         // 6. TRIVY SCAN
         stage('Trivy Scan') {
-            steps {
-                bat 'trivy image --severity HIGH,CRITICAL --format json -o backend-report.json %BACKEND_IMAGE%'
-                bat 'trivy image --severity HIGH,CRITICAL --format json -o frontend-report.json %FRONTEND_IMAGE%'
-            }
-        }
+    steps {
+        bat '''
+            "%TRIVY_PATH%" image --severity HIGH,CRITICAL --format json -o backend-report.json %BACKEND_IMAGE%
+
+            "%TRIVY_PATH%" image --severity HIGH,CRITICAL --format json -o frontend-report.json %FRONTEND_IMAGE%
+        '''
+    }
+}
 
         // 7. PUSH TO DOCKER HUB
         stage('Push Images') {
