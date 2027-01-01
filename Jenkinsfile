@@ -4,7 +4,7 @@ pipeline {
     environment {
         BACKEND_IMAGE = 'harshchaudhary01/backend-app:latest'
         FRONTEND_IMAGE = 'harshchaudhary01/frontend-app:latest'
-        GITLEAKS_PATH = 'C:\\Users\\sarvn\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe'
+        GITLEAKS_PATH = 'C:\\Users\\Harsh Aman\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe'
     }
 
     stages {
@@ -36,7 +36,6 @@ pipeline {
                         bat """
                             "${scannerHome}\\bin\\sonar-scanner.bat" ^
                             -Dsonar.projectKey=dockercompose-jenkins ^
-                            -Dsonar.sources=. ^
                             -Dsonar.exclusions=**/node_modules/**,**/coverage/**,**/dist/**,**/build/**
                         """
                     }
