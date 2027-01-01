@@ -5,6 +5,7 @@ pipeline {
         BACKEND_IMAGE = 'harshchaudhary01/backend-app:latest'
         FRONTEND_IMAGE = 'harshchaudhary01/frontend-app:latest'
         GITLEAKS_PATH = 'C:\\Users\\Harsh Aman\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe'
+        TRIVY_PATH = 'C:\\Users\\Harsh Aman\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe'
     }
 
     stages {
