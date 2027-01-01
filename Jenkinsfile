@@ -88,7 +88,8 @@ pipeline {
                         try {
                             bat '''
                                 @echo off
-                                echo %DOCKER_PASS% | docker login docker.io -u %DOCKER_USER% --password-stdin
+                                powershell -NoProfile -NonInteractive -Command "$env:DOCKER_PASS | docker login -u $env:DOCKER_USER --password-stdin"
+
                                 if errorlevel 1 exit /b 1
                             '''
 
