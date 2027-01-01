@@ -73,29 +73,33 @@ pipeline {
 }
 
         // 7. PUSH TO DOCKER HUB
-        stage('Push Images') {
-            steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub',
-                        usernameVariable: 'DOCKER_USER',
-                        passwordVariable: 'DOCKER_PASS'
-                    )
-                ]) {
-                    script {
-                        try {
-                            bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
+        
+stage('Push Images') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub',
+                usernameVariable: 'DOCKER_USER',
+                passwordVariable: 'DOCKER_PASS'
+            )
+        ]) {
+            script {
+                try {
+                    bat '''
+                        echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                    '''
 
-                            bat 'docker push %BACKEND_IMAGE%'
-                            bat 'docker push %FRONTEND_IMAGE%'
-                        }
-                        finally {
-                            bat 'docker logout'
-                        }
-                    }
+                    bat 'docker push %BACKEND_IMAGE%'
+                    bat 'docker push %FRONTEND_IMAGE%'
+                }
+                finally {
+                    bat 'docker logout'
                 }
             }
         }
+    }
+}
+
 
         // 8. DEPLOY USING DOCKER COMPOSE
         stage('Deploy Containers') {
