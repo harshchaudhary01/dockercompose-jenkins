@@ -74,6 +74,7 @@ pipeline {
 
         // 7. PUSH TO DOCKER HUB
         
+        
         stage('Push Images') {
             steps {
                 withCredentials([
@@ -86,7 +87,9 @@ pipeline {
                     script {
                         try {
                             bat '''
-                                echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                                @echo off
+                                echo %DOCKER_PASS% | docker login docker.io -u %DOCKER_USER% --password-stdin
+                                if errorlevel 1 exit /b 1
                             '''
 
                             bat 'docker push %BACKEND_IMAGE%'
@@ -99,7 +102,6 @@ pipeline {
                 }
             }
         }
-
 
         // 8. DEPLOY USING DOCKER COMPOSE
         stage('Deploy Containers') {
